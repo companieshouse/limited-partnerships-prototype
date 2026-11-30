@@ -1,0 +1,33 @@
+{% extends "layouts/main.html" %}
+
+{% block header %}
+   {% include "/includes/dynamic-service-name.html" %}
+{% endblock %}
+
+{% block signOut %}
+{% endblock %}
+
+{% block beforeContent %}
+   {% include "/includes/phase-banner.html" %}
+
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form action="signed-out" method="post">
+
+        <h1 class="govuk-heading-xl">
+          You have signed out
+        </h1>
+
+        <p>Information has not been saved. </p>
+
+        <p>If you want to update a limited partnerships information, view the  <a href="/v17/post-transition-guidance">guidance for Updating limited partnership information</a>.</p>
+
+        <p>To view company information, go to the <a href="">Companies House register</a>.</p>
+
+      </form>
+    </div>
+  </div>
+{% endblock %}

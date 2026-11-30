@@ -1,0 +1,171 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Check your answers" %}
+
+{% block header %}
+   {% include "/includes/dynamic-service-name.html" %}
+{% endblock %}
+
+{% block beforeContent %}
+   {% include "/includes/phase-banner.html" %}
+ {% include "/includes/user-bar.html" %}
+  {% include "/includes/back-link-language-toggle.html" %}
+{% endblock %}
+
+
+
+
+{% set mainClasses = "govuk-main-wrapper--l" %}
+
+
+{% set todayDate = "now" | govukDate %}
+{% set fallbackDate = "5 June 2025" %}
+{% set todayHtml =  (todayDate or fallbackDate) %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+  <span class="govuk-caption-l"> {{ data['lpChooseName'] or "ACME" }} {{ data['nameEnding'] or "LIMITED PARTNERSHIP" }} (LP123456)</span>
+       <h1 class="govuk-heading-l">Check your answers before submitting this update</h1>
+
+
+       <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">
+      Name
+    </dt>
+    <dd class="govuk-summary-list__value">
+      {{ data['lp1FirstName'] }}
+      {% if data['lp1MiddleName'] %}
+        {{ data['lp1MiddleName'] }}
+      {% endif %}
+      {{ data['lp1LastName'] }}
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="gp-person">
+        Change<span class="govuk-visually-hidden">name</span>
+      </a>
+    </dd>
+  </div>
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">
+      Date of birth
+    </dt>
+    <dd class="govuk-summary-list__value">
+      12 March 1980
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="gp-person">
+        Change<span class="govuk-visually-hidden"> date of birth</span>
+      </a>
+    </dd>
+  </div>
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">
+      Nationality
+    </dt>
+    <dd class="govuk-summary-list__value">
+      {{ data['lp1nationality'] }}
+      {% if data['lp1nationality2'] %}
+        <br>{{ data['lp1nationality2'] }}
+      {% endif %}
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="gp-person">
+        Change<span class="govuk-visually-hidden"> nationality</span>
+      </a>
+    </dd>
+  </div>
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">
+      Total capital contribution
+    </dt>
+    <dd class="govuk-summary-list__value">
+      <ul class="govuk-list">
+        <li>
+
+          {{ data['totalCapitalContribution'] }} {{ data['currencies-1'] }} <br> <br> Types of contribution: {{ data['capitalContributionBreakdown'] }}
+
+        </li>
+
+      </ul>
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="gp-person">
+        Change<span class="govuk-visually-hidden"> total capital contribution</span>
+      </a>
+    </dd>
+  </div>
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">
+      Date they became a limited partner
+    </dt>
+    <dd class="govuk-summary-list__value">
+      {{ todayDate }}
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="gp-person">
+        Change<span class="govuk-visually-hidden"> date they became a limited partner</span>
+      </a>
+    </dd>
+  </div>
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">
+      Usual residential address
+    </dt>
+    <dd class="govuk-summary-list__value">
+1 Red Crest Lane<br>Birmingham<br>B12 3AB
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="gp-person">
+        Change<span class="govuk-visually-hidden"> usual residential address</span>
+      </a>
+    </dd>
+  </div>
+
+</dl>
+
+ <h2 class="govuk-heading-m">Print or save this page for your records</h2>
+
+{{ govukWarningText({
+  text: "This is the last time you'll be able to view sensitive information about the partnership and its people. We won't show it again in any of our services.",
+  iconFallbackText: "Warning"
+}) }}
+
+<p class="govuk-body">Sensitive information in this filing includes:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>the partnership's registered email address</li>
+  <li>full dates of birth for partners and PSCs that are people</li>
+  <li>residential addresses for partners and PSCs that are people</li>
+</ul>
+
+
+
+<p class="govuk-body govuk-!-padding-top-4">
+ If you leave this service now, you can continue with your saved filing when you return.</p>
+
+
+
+   {{ govukButton({
+          text: "Submit update",
+          href: "confirmation-add-lp"
+        }) }} 
+    <div class="govuk-js-hidden" style="display:inline-block; !important">
+  <button type="button" onclick="window.print()" class="govuk-button govuk-button--secondary" style="margin-left:10px;">Print this page</button>
+</div>
+
+     
+
+
+
+    </div>
+  </div>
+
+      <script src="/public/javascripts/print-button.js"></script>
+{% endblock %}

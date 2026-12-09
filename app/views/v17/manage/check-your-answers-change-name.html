@@ -34,7 +34,24 @@
         rows: [
           {
             key: {
-              text: "Name"
+              text: "Current name"
+            },
+            value: {
+              text: "ACME LIMITED PARTNERSHIP"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "New name"
             },
             value: {
               text: data['lpChooseName']

@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="When did the registered office address change?" %}
+{% set pageName="When was the decision made to change the registered office address?" %}
 
 
 
@@ -21,7 +21,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form action="/v11/manage/check-your-answers-change-roa" method="post" class="form">
+      <form action="/v17/manage/check-your-answers-change-roa" method="post" class="form">
         <span class="govuk-caption-l"> {{ data['lpname'] or "ACME" }} {{ data['nameEnding'] or "LIMITED PARTNERSHIP" }} (LP123456)</span>
 
 <!-- if changing "When did these details change?" below, also chanhge the pageName above -->
@@ -30,13 +30,13 @@
   namePrefix: "dateChange",
   fieldset: {
     legend: {
-      text: "When did the registered office address change?",
+      text: "When was the decision made to change the registered office address?",
       isPageHeading: true,
       classes: "govuk-fieldset__legend--xl"
     }
   },
   hint: {
-    text: "For example, 27 3 2025"
+    text: "For example, 27 3 2025. Enter the date the partners agreed to change the address. The address will not officially change until we accept this filing."
   }
 }) }}
   
@@ -49,7 +49,7 @@
 
       {{ govukInsetText({
   html: "<h2 class='govuk-heading-m'>What information we'll show on the public register</h2>
-        <p>We'll show this date on the public register.</p>"
+        <p>We will not show this date on the public register.</p>"
 }) }}
  
 

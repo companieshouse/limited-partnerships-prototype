@@ -27,8 +27,7 @@
     }) }}
 
     <p class="govuk-body">
-      We've received your filing to voluntarily dissolve
-      <strong>ACME LIMITED PARTNERSHIP (LP123456)</strong>.
+      We've received your filing to tell us that ACME LIMITED PARTNERSHIP (LP123456) has dissolved.
     </p>
 
     <p class="govuk-body">
@@ -36,23 +35,35 @@
       <strong>{{ data['govOneLoginEmail'] or "agent@authorised-agent.com" }}</strong>.
     </p>
 
+    <p class="govuk-body">We'll also send an email to the registered email address we hold for the partnership, and a letter to each general partner.</p>
+
     <h2 class="govuk-heading-m">What happens next</h2>
 
+    <!--
     <p class="govuk-body">
       We'll review your filing and email
       <strong>{{ data['govOneLoginEmail'] or "agent@authorised-agent.com" }}</strong>
-      to let you know if it's been accepted or rejected.
+      within X working days to let you know if it's been accepted or rejected.
     </p>
+    -->
 
+
+        
+    <p class="govuk-body">After a period of X, if no one has disputed to the dissolution, we'll accept the filing and send a confirmation email to <strong>{{ data['govOneLoginEmail'] or "agent@authorised-agent.com" }}</strong>.</p>
+      
     <p class="govuk-body">
-      If it's accepted, we'll update the Companies House public register
-      to show that the limited partnership has been dissolved.
+      If the filing is rejected, we'll explain why and tell you what you can do next.
     </p>
 
-    <p class="govuk-body">
-      If it's rejected, we'll explain why and tell you what you can do next.
-    </p>
+    <h2 class="govuk-heading-m">If the filing is accepted</h2>
 
+    <p class="govuk-body">A dissolution notice will be published in The Gazette.</p>
+      
+    <p class="govuk-body">The partnership will show as 'dissolved' on the Companies House public register, and a dissolution certificate will be added to its filing history.</p>
+    
+      <p class="govuk-body">The partnership's name will become available for use by other partnerships.</p>
+
+      <!--
     <h2 class="govuk-heading-m">What do you want to do now?</h2>
 
     <ul class="govuk-list">
@@ -62,6 +73,7 @@
         </a>
       </li>
     </ul>
+  -->
 
     <p class="govuk-body">
       <a href="#" class="govuk-link">

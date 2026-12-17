@@ -1,0 +1,87 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Which general partner notified you of the dissolution?" %}
+
+{% block beforeContent %}
+  {% include "/includes/phase-banner.html" %}
+  {% include "/includes/user-bar.html" %}
+  {% include "/includes/back-link-language-toggle.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form class="form" action="/voluntary-dissolution/general-partners" method="post">
+
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 class="govuk-fieldset__heading">
+              Which general partner notified you of the dissolution?
+            </h1>
+          </legend>
+
+          <div class="govuk-radios" data-module="govuk-radios">
+
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input"
+                id="generalPartner"
+                name="generalPartner"
+                type="radio"
+                value="partner-1"
+                {% if data.generalPartner == "partner-1" %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="generalPartner">
+                ABC Holdings Limited
+              </label>
+            </div>
+
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input"
+                id="generalPartner-2"
+                name="generalPartner"
+                type="radio"
+                value="partner-2"
+                {% if data.generalPartner == "partner-2" %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="generalPartner-2">
+                XYZ Management Limited
+              </label>
+            </div>
+
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input"
+                id="generalPartner-3"
+                name="generalPartner"
+                type="radio"
+                value="partner-3"
+                {% if data.generalPartner == "partner-3" %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="generalPartner-3">
+                John Smith
+              </label>
+            </div>
+
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input"
+                id="generalPartner-4"
+                name="generalPartner"
+                type="radio"
+                value="partner-4"
+                {% if data.generalPartner == "partner-4" %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="generalPartner-4">
+                Jane Williams
+              </label>
+            </div>
+
+          </div>
+        </fieldset>
+      </div>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

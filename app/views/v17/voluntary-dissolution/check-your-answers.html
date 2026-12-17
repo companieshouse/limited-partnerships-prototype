@@ -1,0 +1,115 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Check your answers" %}
+
+{% block header %}
+  {% include "/includes/dynamic-service-name.html" %}
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "/includes/phase-banner.html" %}
+  {% include "/includes/user-bar.html" %}
+  {% include "/includes/back-link-language-toggle.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds-from-desktop">
+
+    <h1 class="govuk-heading-xl">
+      Check your answers before submitting this filing
+    </h1>
+
+    <h2 class="govuk-heading-m">
+      Limited partnership information
+    </h2>
+
+    {{ govukSummaryList({
+      classes: "govuk-!-margin-bottom-9",
+      rows: [
+        {
+          key: {
+            text: "Limited partnership name"
+          },
+          value: {
+            text: data['partnershipName'] or "Example Limited Partnership"
+          }
+        },
+        {
+          key: {
+            text: "Limited partnership number"
+          },
+          value: {
+            text: data['partnershipNumber'] or "LP123456"
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">
+      Voluntary dissolution details
+    </h2>
+
+    {{ govukSummaryList({
+      classes: "govuk-!-margin-bottom-9",
+      rows: [
+        {
+          key: {
+            text: "General partner who notified you of the dissolution"
+          },
+          value: {
+            text: {
+              "partner-1": "ABC Holdings Limited",
+              "partner-2": "XYZ Management Limited",
+              "partner-3": "John Smith",
+              "partner-4": "Jane Williams"
+            }[data['generalPartner']] or "Not selected"
+          },
+          actions: {
+            items: [
+              {
+                href: "general-partners",
+                text: "Change",
+                visuallyHiddenText: "general partner"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+   <!--  <h2 class="govuk-heading-m">
+      Print or save this page for your records
+    </h2>
+
+    {{ govukWarningText({
+      text: "This is the last time you'll be able to view sensitive information about the partnership and its people. We won't show it again in any of our services.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <p class="govuk-body">
+      Sensitive information in this filing includes:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the partnership's registered email address</li>
+      <li>full dates of birth for partners and PSCs that are people</li>
+      <li>residential addresses for partners and PSCs that are people</li>
+    </ul>
+ -->
+    <p class="govuk-body govuk-!-padding-top-4">
+      If you leave this service now, you can continue with your saved filing when you return.
+    </p>
+
+    {{ govukButton({
+      text: "Continue to payment",
+      href: "payment-review"
+    }) }}
+
+  </div>
+</div>
+
+<script src="/public/javascripts/cya.js"></script>
+<script src="/public/javascripts/print-button.js"></script>
+
+{% endblock %}

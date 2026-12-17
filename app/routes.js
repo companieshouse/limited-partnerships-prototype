@@ -32,6 +32,8 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 router.use('/', require('./routes/v16-routes.js'));
 
+router.use('/', require('./routes/v17-routes.js'));
+
 //module.exports = router
 
 

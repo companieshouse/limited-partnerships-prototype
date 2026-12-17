@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="v16       " %}
+{% set pageName="v17" %}
 
 {% block beforeContent %}
     {% include "/includes/phase-banner.html" %}
@@ -59,10 +59,16 @@
        Make changes (via CHS)
       </a>
     </li>
-      </li>
+    </li>
       <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
       <a class="govuk-tabs__tab" href="#confirmation-statement">
       File Confirmation Statement
+      </a>
+    </li>
+    </li>
+      <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+      <a class="govuk-tabs__tab" href="#voluntary-dissolution">
+      Voluntary dissolution
       </a>
     </li>
   </ul>
@@ -864,6 +870,42 @@ The prototype re-uses the same templates across multiple journeys and scenarios 
        
       </ul>
 
+
+  </div>
+
+
+  <!-- Voluntary dissolution -->
+
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden " id="voluntary-dissolution">
+
+
+
+     <h2 class="govuk-heading-m" id="initial">Voluntary dissolution <span class="govuk-tag govuk-tag--pink">Content TBC</span></h2>
+      <ul class="govuk-list govuk-list--bullet">
+      
+
+        <li><a class="govuk-link govuk-link--no-visited-state" href="voluntary-dissolution/start-page">Guidance: Dissolve a Limited Partnership</a></li>
+
+    <li><a class="govuk-link govuk-link--no-visited-state" href="sign-in">GOV One Login sign in</a> {{govukTag({ text: "Existing service", classes: "govuk-tag--blue"})}} </li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="gov-onelogin-email">GOV One Login email</a> {{govukTag({ text: "Existing service", classes: "govuk-tag--blue"})}}</li>
+               <li><a class="govuk-link govuk-link--no-visited-state" href="not-eligible">Not eligible (non-ACSP)</a> {{govukTag({ text: "Dev ready", classes: "govuk-tag--green"})}}</li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="gov-onelogin-password">GOV One Login password</a> {{govukTag({ text: "Existing service", classes: "govuk-tag--blue"})}}</li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="gov-onelogin-enter-code">GOV One Login code</a> {{govukTag({ text: "Existing service", classes: "govuk-tag--blue"})}}</li>
+               <li><a class="govuk-link govuk-link--no-visited-state" href="starting-new">Do you want to continue with a saved filing?</a> {{govukTag({ text: "Dev ready", classes: "govuk-tag--green"})}}</li>
+
+               <li><a class="govuk-link govuk-link--no-visited-state" href="saved-applications/your-filings">Filing history</a> {{govukTag({ text: "Content TBC", classes: "govuk-tag--pink"})}}</li>
+
+              <li> <a class="govuk-link govuk-link--no-visited-state" href="sign-out">Do you want to sign out</a></s> </li>
+              <li> <a class="govuk-link govuk-link--no-visited-state" href="signed-out">You are signed out</a></s></li>
+
+               <li> <a class="govuk-link govuk-link--no-visited-state" href="company-number">What is the company number?</a></li>
+
+
+              <li> <a class="govuk-link govuk-link--no-visited-state" href="voluntary-dissolution/correct-company">Confirm this is the correct limited partnership</a>{{govukTag({ text: "Content TBC", classes: "govuk-tag--pink"})}}</li>
+              <li> <a class="govuk-link govuk-link--no-visited-state" href="voluntary-dissolution/general-partners">Which general partner notified you of the dissolution?</a>{{govukTag({ text: "Content TBC", classes: "govuk-tag--pink"})}}</li>
+              <li> <a class="govuk-link govuk-link--no-visited-state" href="voluntary-dissolution/check-your-answers">Check your answers</a>{{govukTag({ text: "Content TBC", classes: "govuk-tag--pink"})}}</li>
+              <li> <a class="govuk-link govuk-link--no-visited-state" href="payment">Payment</a></li>
+              <li> <a class="govuk-link govuk-link--no-visited-state" href="voluntary-dissolution/confirmation-page">Confirmation page</a>{{govukTag({ text: "Content TBC", classes: "govuk-tag--pink"})}}</li> 
 
   </div>
 
